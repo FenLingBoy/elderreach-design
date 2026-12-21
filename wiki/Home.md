@@ -2,8 +2,9 @@
 
 **当前版本：v0.1（首版 · 2026-12-21）**
 
+> **在线查看：** https://fenlingboy.github.io/elderreach-design/ （GitHub Pages）
 > 本 Wiki 随仓库一起做版本管理：每次发版同步更新 `VERSION` 与 `wiki/版本记录.md`。
-> GitHub 私有仓库不提供独立 Wiki 功能（免费方案限制），所以 Wiki 以 `wiki/` 目录形式入库，历史版本见 git 标签 `v0.1`。
+> 仓库现已公开：`wiki/` 目录继续作为 Wiki 源码，GitHub 原生 Wiki 也已启用。历史版本见 git 标签 `v0.1`。
 
 ---
 
