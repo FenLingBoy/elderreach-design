@@ -19,9 +19,14 @@ versions/
 工具/*
 !工具/文档预览/
 !工具/文档预览/**
+!工具/check_all.ps1
+!工具/validate_all.ps1
+!工具/check_refs.ps1
+!工具/balance_check.ps1
 
 # 运行产物
 工具/文档预览/runtime.json
+工具/push.log
 *.zip
 *.jar
 *.log
