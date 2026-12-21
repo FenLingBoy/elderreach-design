@@ -86,6 +86,7 @@ function listDocs() {
     for (const f of fs.readdirSync(DATA)) {
       const full = path.join(DATA, f);
       const txt = safeRead(full) || '';
+      const kind = f.endsWith('.md') ? 'report' : (/\.(csv|ya?ml)$/i.test(f) ? 'csv' : 'doc');
       docs.push({
         id: '数据表/' + f,
         file: '数据表/' + f,
@@ -94,7 +95,7 @@ function listDocs() {
         hanzi: countHanzi(txt),
         lines: txt.split('\n').length,
         size: Buffer.byteLength(txt, 'utf8'),
-        kind: f.endsWith('.csv') ? 'csv' : 'doc'
+        kind
       });
     }
   }
@@ -291,13 +292,21 @@ function projectStats() {
     }
   } catch (e) { /* ignore */ }
 
+  let pluginCount = 0;
+  try {
+    const pdir = path.join(ROOT, '服务端', 'plugins');
+    if (exists(pdir)) pluginCount = fs.readdirSync(pdir).filter(f => f.endsWith('.jar') && /^ER-/.test(f)).length;
+  } catch (e) { /* ignore */ }
+
   return {
-    docCount: docOnly.length,
-    csvCount: docs.length - docOnly.length,
+    docCount: docs.filter(d => d.kind === 'doc').length,
+    csvCount: docs.filter(d => d.kind === 'csv').length,
+    reportCount: docs.filter(d => d.kind === 'report').length,
     totalHanzi,
     totalTasks: allTasks.length,
     doneTasks,
     overallPct: allTasks.length ? Math.round(doneTasks / allTasks.length * 100) : 0,
+    pluginCount,
     serverRunning,
     generatedAt: new Date().toISOString()
   };

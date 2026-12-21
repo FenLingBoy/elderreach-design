@@ -83,7 +83,7 @@
 │  ├─ plugins\                 ← 自研插件 ER-*.jar
 │  ├─ config\                  ← paper 全局配置
 │  └─ worlds\                  ← 世界存档（区域世界分离）
-├─ 插件源码\                   ← 13 个自研模块的 Java 工程
+├─ 插件源码\                   ← 自研插件工程（ER-*）
 │  ├─ ER-Core\
 │  └─ ER-Combat\
 ├─ 策划书\                     ← 本目录

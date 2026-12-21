@@ -22,6 +22,7 @@ const ICONS = {
 };
 
 function iconFor(doc) {
+  if (doc.kind === 'report') return '📋';
   if (doc.kind === 'csv') return doc.file.endsWith('.yml') ? '⚙️' : '📄';
   const id = doc.id || '';
   if (id === 'README') return ICONS['README'];
@@ -120,8 +121,8 @@ function renderSidebar() {
   ];
 
   function item(d) {
-    const num = d.kind === 'csv' ? '' : String(d.order).padStart(2, '0');
-    const short = d.kind === 'csv' ? d.title : d.title.replace(/^\d+\s*·\s*/, '');
+    const num = d.kind === 'doc' ? String(d.order).padStart(2, '0') : '';
+    const short = d.kind === 'doc' ? d.title.replace(/^\d+\s*·\s*/, '') : d.title;
     const hanzi = d.hanzi ? (d.hanzi > 999 ? (d.hanzi / 1000).toFixed(1) + 'k' : d.hanzi) : '';
     return `<div class="doc-item" data-file="${encodeURIComponent(d.file)}" title="${escapeHtml(d.title)}">
       <span class="ico">${iconFor(d)}</span>
@@ -133,14 +134,14 @@ function renderSidebar() {
 
   let html = '';
   for (const g of docGroups) {
-    const items = docs.filter((d) => d.kind !== 'csv' && (d.id === 'README' ? false : (d.order >= g.min && d.order <= g.max)));
+    const items = docs.filter((d) => d.kind === 'doc' && (d.id === 'README' ? false : (d.order >= g.min && d.order <= g.max)));
     if (!items.length) continue;
     html += `<div class="group-title">${g.title} · ${items.length}</div>` + items.map(item).join('');
   }
   const readme = docs.find((d) => d.id === 'README');
   if (readme) html = `<div class="group-title">导读</div>` + item(readme) + html;
 
-  const others = docs.filter((d) => d.kind === 'csv');
+  const others = docs.filter((d) => d.kind === 'csv' || d.kind === 'report');
   if (others.length) {
     html += `<div class="group-title">附录 · 数据表与报告 · ${others.length}</div>` + others.map(item).join('');
   }
@@ -200,7 +201,7 @@ function renderBoard() {
 function renderOverview() {
   const s = state.manifest.stats;
   const stages = state.manifest.stages;
-  const docs = state.manifest.docs.filter((d) => d.kind !== 'csv');
+  const docs = state.manifest.docs.filter((d) => d.kind === 'doc');
 
   state.currentFile = null;
   location.hash = '';
@@ -212,7 +213,7 @@ function renderOverview() {
     { ico: '📊', val: s.csvCount, unit: '张', label: '数据表' },
     { ico: '✍️', val: (s.totalHanzi / 10000).toFixed(1), unit: '万', label: '汉字总量' },
     { ico: '✅', val: s.doneTasks + '/' + s.totalTasks, unit: '', label: '任务完成' },
-    { ico: '⚙️', val: 5, unit: '个', label: '自研插件' },
+    { ico: '⚙️', val: (s.pluginCount != null ? s.pluginCount : 0), unit: '个', label: '自研插件' },
     { ico: '🎯', val: s.overallPct + '%', unit: '', label: '总进度' }
   ];
 

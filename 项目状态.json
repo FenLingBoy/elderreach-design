@@ -1,0 +1,69 @@
+{
+    "project":  "艾尔德里奇 ElderReach",
+    "updated":  "2026-12-11T15:29:37+08:00",
+    "assets":  {
+                   "docs":  29,
+                   "tables":  20,
+                   "reports":  3,
+                   "tools":  17,
+                   "plugins":  4,
+                   "configs":  16,
+                   "worldMB":  2.2,
+                   "worldFlattened":  false
+               },
+    "stages":  [
+                   {
+                       "id":  "S1",
+                       "name":  "策划设计",
+                       "done":  28,
+                       "total":  28,
+                       "pct":  100
+                   },
+                   {
+                       "id":  "S2",
+                       "name":  "数值数据",
+                       "done":  18,
+                       "total":  18,
+                       "pct":  100
+                   },
+                   {
+                       "id":  "S3",
+                       "name":  "原创架构",
+                       "done":  5,
+                       "total":  5,
+                       "pct":  100
+                   },
+                   {
+                       "id":  "S4",
+                       "name":  "核心插件",
+                       "done":  4,
+                       "total":  7,
+                       "pct":  57
+                   },
+                   {
+                       "id":  "S5",
+                       "name":  "世界内容",
+                       "done":  6,
+                       "total":  8,
+                       "pct":  75
+                   },
+                   {
+                       "id":  "S6",
+                       "name":  "开服就绪",
+                       "done":  3,
+                       "total":  5,
+                       "pct":  60
+                   }
+               ],
+    "overall":  82,
+    "blockers":  [
+                     "MythicMobs 未安装（需手动下载）",
+                     "CraftEngine 未安装（主 jar 需官方渠道）",
+                     "ER-Quest 未开发（追踪栏/阶段目标依赖它）"
+                 ],
+    "next":  [
+                 "1. 装 MythicMobs（手动下载 → plugins）",
+                 "3. 压平晨汐湾核心区 512×512",
+                 "5. 写 ER-Quest（阶段目标 + 追踪栏）"
+             ]
+}
