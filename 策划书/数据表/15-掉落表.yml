@@ -1,0 +1,241 @@
+# 由 工具/export_drops.ps1 从 15-掉落与材料体系.md 自动提取
+# 每块对应一个 DropTable，可直接放 plugins/ER-Items/drops/
+
+
+# ===== 块 1 =====
+# plugins/ER-Items/drops/01_dawnharbor.yml
+DT_EXAMPLE_TEMPLATE:            # 示例用表 ID（勿与真实表重名），规则见 06 §12.1：<怪物ID>_DROP 或自定义语义名
+  mode: independent               # independent | weighted | pity（三选一，见 3.2）
+  rolls: 1                        # weighted 模式=抽取次数；independent 模式忽略；pity 模式=每次触发次数
+  luck: true                      # 是否吃幸运加成（仅 group=equip 的条目生效）
+  level_gap: true                 # 是否吃等级差衰减（§4.5）
+  entries:
+    - item: MAT-T1-MONSTER-01     # 物品 ID（MAT/CON/SCROLL/CUR/KEY/GEM/EQ/TOK/BADGE/SKIN/QUEST/FISH/CHEST）
+      chance: 65.0                # 百分比；weighted 模式填 0，权重看 weight
+      min: 1                      # 最小数量，必须 ≥1
+      max: 2                      # 最大数量，必须 ≥min
+      weight: 0                   # weighted 模式权重（正整数）；其他模式填 0
+      group: mat                  # mat | equip | currency | quest | key | skin
+      rare: false                 # true = 掉率 <10%，受防刷抑制（§4.6）
+
+# ===== 块 2 =====
+DT_DAWN_PaddySlime_01:
+  mode: independent
+  rolls: 1
+  luck: false
+  level_gap: true
+  entries:
+    - {item: MAT-T1-MONSTER-01, chance: 65.0, min: 1, max: 2, weight: 0, group: mat, rare: false}
+    - {item: CUR-COPPER, chance: 40.0, min: 1, max: 3, weight: 0, group: currency, rare: false}
+    - {item: MAT-T1-FOOD-01, chance: 20.0, min: 1, max: 1, weight: 0, group: mat, rare: false}
+    - {item: MAT-T1-ORE-01, chance: 5.0, min: 1, max: 1, weight: 0, group: mat, rare: true}
+    - {item: MAT-T1-CLOTH-01, chance: 8.0, min: 1, max: 1, weight: 0, group: mat, rare: true}
+  note: "铜币条目由 ER-Econ 直接入账，不生成物品实体"
+
+# ===== 块 3 =====
+DT_GRIM_Bloodfang_E:
+  mode: independent
+  rolls: 1
+  luck: true
+  level_gap: true
+  entries:
+    - {item: EQ-T2-B-MAIN-01, chance: 35.0, min: 1, max: 1, weight: 0, group: equip, rare: false}
+    - {item: MAT-T2-LEATHER-01, chance: 85.0, min: 2, max: 4, weight: 0, group: mat, rare: false}
+    - {item: CUR-SILVER, chance: 60.0, min: 2, max: 4, weight: 0, group: currency, rare: false}
+    - {item: MAT-T2-GEM-01, chance: 2.0, min: 1, max: 1, weight: 0, group: mat, rare: true}
+    - {item: MAT-T2-LEATHER-02, chance: 12.0, min: 1, max: 1, weight: 0, group: mat, rare: false}
+
+# ===== 块 4 =====
+DT_DAWN_Tidesiren_B:
+  mode: independent
+  rolls: 1
+  luck: true
+  level_gap: true
+  rank: 5                 # 伤害榜前 5 名各自独立 roll 一次（§4.4）
+  pity: {key: "DAWN_Tidesiren_B:EQ", threshold: 4, reward: EQ-T1-B-MAIN-01}
+  entries:
+    - {item: MAT-T2-ESSENCE-01, chance: 100.0, min: 1, max: 1, weight: 0, group: mat, rare: false}
+    - {item: EQ-T1-B-CHEST-01, chance: 22.0, min: 1, max: 1, weight: 0, group: equip, rare: false}
+    - {item: CUR-SILVER, chance: 100.0, min: 30, max: 70, weight: 0, group: currency, rare: false}
+    - {item: MAT-T1-MONSTER-02, chance: 60.0, min: 1, max: 2, weight: 0, group: mat, rare: false}
+    - {item: CON-ENHSTONE, chance: 45.0, min: 2, max: 5, weight: 0, group: mat, rare: false}
+
+# ===== 块 5 =====
+DT_FROS_Frostvel_B:
+  mode: weighted
+  rolls: 3
+  luck: true
+  level_gap: true
+  rank: 10
+  entries:
+    - {item: EQ-T7-L-MAIN-01, chance: 0, min: 1, max: 1, weight: 3,  group: equip, rare: true}
+    - {item: MAT-T6-MISC-02, chance: 0, min: 2, max: 3, weight: 30, group: mat, rare: false}
+    - {item: MAT-T6-ESSENCE-01, chance: 0, min: 1, max: 2, weight: 25, group: mat, rare: false}
+    - {item: MAT-T6-ORE-01, chance: 0, min: 4, max: 8, weight: 60, group: mat, rare: false}
+    - {item: CON-ENHSTONE-H, chance: 0, min: 10, max: 20, weight: 45, group: mat, rare: false}
+    - {item: CUR-GOLD, chance: 0, min: 8, max: 18, weight: 40, group: currency, rare: false}
+  participation:          # 榜外参与箱（伤害/治疗 ≥1%）
+    rolls: 1
+    weight_multiplier: 0.40   # 权重池只取高权重段，稀有件权重归零
+    mode: weighted
+
+# ===== 块 6 =====
+DT_D1_TidalCrab_01:
+  mode: independent
+  rolls: 1
+  luck: false
+  level_gap: true
+  entries:
+    - {item: MAT-T1-MONSTER-02, chance: 12.0, min: 1, max: 1, weight: 0, group: mat, rare: false}
+    - {item: MAT-T1-FOOD-02, chance: 25.0, min: 1, max: 1, weight: 0, group: mat, rare: false}
+    - {item: CUR-COPPER, chance: 70.0, min: 6, max: 15, weight: 0, group: currency, rare: false}
+    - {item: CON-BANDAGE, chance: 15.0, min: 1, max: 2, weight: 0, group: mat, rare: false}
+    - {item: MAT-T1-MISC-01, chance: 12.0, min: 1, max: 1, weight: 0, group: mat, rare: false}
+  modifiers: [partyFactor, repeatFactor, gapFactor, zoneFactor]
+
+# ===== 块 7 =====
+DT_D1_CrabKing_B:
+  mode: independent
+  rolls: 1
+  luck: true
+  level_gap: false          # 副本内不做等级差衰减（08 §1.0 用 -3 级硬门槛代替）
+  entries:
+    - {item: EQ-T1-C-OFF-01, chance: 32.0, min: 1, max: 1, weight: 0, group: equip, rare: false}
+    - {item: EQ-T1-G-CHEST-01, chance: 18.0, min: 1, max: 1, weight: 0, group: equip, rare: false}
+    - {item: EQ-T1-G-MAIN-02, chance: 14.0, min: 1, max: 1, weight: 0, group: equip, rare: false}
+    - {item: MAT-T1-MONSTER-02, chance: 100.0, min: 1, max: 2, weight: 0, group: mat, rare: false}
+    - {item: MAT-T1-MONSTER-01, chance: 100.0, min: 3, max: 6, weight: 0, group: mat, rare: false}
+    - {item: CON-BANDAGE, chance: 100.0, min: 2, max: 4, weight: 0, group: mat, rare: false}
+    - {item: CUR-COPPER, chance: 100.0, min: 60, max: 90, weight: 0, group: currency, rare: false}
+    - {item: CON-ENHSTONE, chance: 8.0, min: 1, max: 1, weight: 0, group: mat, rare: true}
+  first_clear: {item: EQ-T1-B-MAIN-01, amount: 1, currency: 200}
+
+# ===== 块 8 =====
+NODE_T2_Silverleaf:
+  mode: independent
+  rolls: 1
+  luck: false
+  level_gap: false
+  entries:
+    - {item: MAT-T2-HERB-01, chance: 100.0, min: 2, max: 3, weight: 0, group: mat, rare: false}
+    - {item: MAT-T2-HERB-01, chance: 30.0, min: 2, max: 2, weight: 0, group: mat, rare: false}   # 双株采集
+    - {item: MAT-T1-FOOD-01, chance: 8.0,  min: 1, max: 1, weight: 0, group: mat, rare: true}    # 伴生作物
+  gather:
+    crit_chance_formula: "0.03 + 0.0022*L + 0.005*PER + 0.03*PetTier + 0.02*ToolCrit"   # 08 §4.3
+    crit_effect: {mode: multiply, field: amount, factor: 2, grade_up_chance: 0.20}
+
+# ===== 块 9 =====
+FISH_T5_IceHole:
+  mode: weighted
+  rolls: 1
+  luck: false
+  level_gap: false
+  entries:
+    - {item: MAT-T1-FOOD-02, chance: 0, min: 1, max: 1, weight: 200, group: mat, rare: false}   # 鳕鱼兜底
+    - {item: FISH-ICE-01, chance: 0, min: 1, max: 1, weight: 320, group: mat, rare: false}      # 冰鱼 T5
+    - {item: FISH-ICE-02, chance: 0, min: 1, max: 1, weight: 180, group: mat, rare: false}      # 雪鱼
+    - {item: FISH-ICE-03, chance: 0, min: 1, max: 1, weight: 90,  group: mat, rare: false}      # 冰鲟
+    - {item: MAT-T6-GEM-01, chance: 0, min: 1, max: 1, weight: 25, group: mat, rare: false}     # 冰晶伴生
+    - {item: CHEST-FISH-01, chance: 0, min: 1, max: 1, weight: 8, group: key, rare: true}       # 宝箱钓（3%）
+  requires: {season: 冬, fishing_level: 45, rod_tier: 3}
+
+# ===== 块 10 =====
+CHEST_DAWN_MILL_02:
+  mode: weighted
+  rolls: 2
+  luck: true
+  level_gap: false
+  entries:
+    - {item: EQ-T1-G-MAIN-01, chance: 0, min: 1, max: 1, weight: 20, group: equip, rare: false}
+    - {item: MAT-T1-INGOT-01, chance: 0, min: 2, max: 4, weight: 40, group: mat, rare: false}
+    - {item: MAT-T1-CLOTH-01, chance: 0, min: 2, max: 4, weight: 40, group: mat, rare: false}
+    - {item: CON-BANDAGE, chance: 0, min: 3, max: 5, weight: 60, group: mat, rare: false}
+    - {item: CUR-COPPER, chance: 0, min: 20, max: 45, weight: 80, group: currency, rare: false}
+    - {item: MAT-T1-QUEST-01, chance: 0, min: 1, max: 1, weight: 5, group: quest, rare: true}
+  respawn: {mode: none, note: "一次性宝箱，开箱写 PDC chest_looted=true，永不重置"}
+
+# ===== 块 11 =====
+EVENT_CRIM_CARAVAN:
+  mode: independent
+  rolls: 1
+  luck: true
+  level_gap: false
+  tiers:                     # 按参与度分档，每档一次 roll
+    S: {condition: "完成护送 + 伤害/治疗进前 3", bonus_rolls: 2}
+    A: {condition: "完成护送 且 贡献 ≥5%", bonus_rolls: 1}
+    B: {condition: "贡献 ≥1%", bonus_rolls: 0}
+  entries:
+    - {item: TOK-EVENT, chance: 100.0, min: 8, max: 8, weight: 0, group: currency, rare: false}
+    - {item: MAT-T5-FOOD-01, chance: 100.0, min: 2, max: 4, weight: 0, group: mat, rare: false}
+    - {item: CUR-SILVER, chance: 100.0, min: 20, max: 35, weight: 0, group: currency, rare: false}
+    - {item: EQ-T5-G-CLOAK-03, chance: 12.0, min: 1, max: 1, weight: 0, group: equip, rare: false}
+    - {item: MAT-T5-ORE-02, chance: 6.0, min: 1, max: 2, weight: 0, group: mat, rare: true}
+
+# ===== 块 12 =====
+REWARD_DAWN_Q008:
+  mode: pity
+  rolls: 1
+  luck: false
+  level_gap: false
+  entries:
+    - {item: EQ-T1-C-MAIN-01, chance: 100.0, min: 1, max: 1, weight: 0, group: equip, rare: false}
+    - {item: CUR-COPPER, chance: 100.0, min: 100, max: 100, weight: 0, group: currency, rare: false}
+    - {item: MAT-T1-INGOT-01, chance: 100.0, min: 3, max: 3, weight: 0, group: mat, rare: false}
+  pity: {key: "REWARD_DAWN_Q008:CHEST", threshold: 3, reward: MAT-T1-MONSTER-02}
+
+# ===== 块 13 =====
+SHOP_SANC_REP_07:
+  mode: weighted
+  rolls: 1
+  cost: {currency: silver, amount: 1200, reputation: {faction: CHURCH, min: 3000}}
+  limit: {per_account: 3, reset: weekly}
+  entries:
+    - {item: MAT-T7-INGOT-01, chance: 0, min: 2, max: 2, weight: 60, group: mat, rare: false}
+    - {item: MAT-T7-MISC-01, chance: 0, min: 5, max: 5, weight: 70, group: mat, rare: false}
+    - {item: MAT-T7-ESSENCE-02, chance: 0, min: 1, max: 1, weight: 20, group: mat, rare: false}
+    - {item: EQ-T7-G-CHEST-02, chance: 0, min: 1, max: 1, weight: 10, group: equip, rare: false}
+
+# ===== 块 14 =====
+BLACKMARKET_CRIM_SHADOW:
+  mode: weighted
+  rolls: 1
+  luck: true
+  level_gap: false
+  price_multiplier: 0.60        # 赃物折价 40%（02 §5 黑市规则）
+  flag: STOLEN                  # 写 PDC er:stolen=true，商会声望 −5/件
+  entries:
+    - {item: EQ-T5-B-MAIN-01, chance: 0, min: 1, max: 1, weight: 12, group: equip, rare: true}
+    - {item: MAT-T5-ORE-02, chance: 0, min: 3, max: 8, weight: 40, group: mat, rare: false}
+    - {item: MAT-T4-GEM-01, chance: 0, min: 1, max: 3, weight: 30, group: mat, rare: false}
+    - {item: MAT-T5-CURRENCY-01, chance: 0, min: 5, max: 15, weight: 45, group: currency, rare: false}
+    - {item: MAT-T8-MONSTER-01, chance: 0, min: 1, max: 2, weight: 18, group: mat, rare: false}
+
+# ===== 块 15 =====
+SEASON_S1_TIER_REWARD:
+  mode: independent
+  rolls: 1
+  luck: false
+  level_gap: false
+  tiers:
+    T1_free:    {condition: "赛季通行证 1 级", reward_list: [CUR-SILVER:200]}
+    T20:        {condition: "通行证 20 级", reward_list: [TOK-SEASON:40, SKIN-CLOAK-S1:1]}
+    T50:        {condition: "通行证 50 级", reward_list: [TOK-SEASON:120, MOUNT-DIREWOLF:1]}
+    T100:       {condition: "通行证 100 级", reward_list: [TOK-SEASON:400, MAT-T10-INGOT-01:2, SKIN-SET-S1:1]}
+  entries:
+    - {item: TOK-SEASON, chance: 100.0, min: 40, max: 400, weight: 0, group: currency, rare: false}
+    - {item: MAT-T10-INGOT-01, chance: 100.0, min: 2, max: 2, weight: 0, group: mat, rare: false}
+
+# ===== 块 16 =====
+GIFT_HARVEST_FEST:
+  mode: weighted
+  rolls: 3
+  luck: true
+  level_gap: false
+  limit: {per_account: 1, window: "节日 7 日"}
+  entries:
+    - {item: CON-FOOD-BANQUET, chance: 0, min: 1, max: 2, weight: 100, group: mat, rare: false}
+    - {item: MAT-T1-FOOD-01, chance: 0, min: 8, max: 16, weight: 90, group: mat, rare: false}
+    - {item: MAT-T2-FOOD-01, chance: 0, min: 2, max: 4, weight: 60, group: mat, rare: false}
+    - {item: SKIN-PUMPKIN-HELM, chance: 0, min: 1, max: 1, weight: 8, group: skin, rare: true}
+    - {item: MAT-T2-MISC-01, chance: 0, min: 1, max: 1, weight: 12, group: mat, rare: false}
+  pity: {key: "GIFT_HARVEST_FEST:SKIN", threshold: 10, reward: SKIN-PUMPKIN-HELM}

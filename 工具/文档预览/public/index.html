@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>艾尔德里奇 · 策划与开发台</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <button class="dir-btn" id="openSidebar" title="打开目录">☰ 目录</button>
+  <div class="brand">
+    <span class="crest">⚜</span>
+    <div class="brand-text">
+      <h1>艾尔德里奇 <em>ElderReach</em> <span class="ver-pill" id="verPill">v0.1</span></h1>
+      <p>中世纪大世界 MMORPG · 策划与开发台</p>
+    </div>
+  </div>
+
+  <div class="global-progress">
+    <div class="ring" id="globalRing"><span id="globalPct">0%</span></div>
+    <div class="gtext">
+      <b id="taskDone">0 / 0</b>
+      <small>任务完成</small>
+    </div>
+  </div>
+
+  <div class="stats" id="stats"></div>
+</header>
+
+<nav class="stages" id="stageBar"></nav>
+
+<main class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-head">
+      <span class="side-title">📚 大纲目录</span>
+      <button id="toggleSidebar" class="side-toggle" title="收起目录">«</button>
+    </div>
+    <div class="side-home" id="sideHome">← 返回总览</div>
+    <div class="search">
+      <input id="search" type="search" placeholder="搜索文档标题…" autocomplete="off">
+    </div>
+    <div class="doc-list" id="docList"></div>
+  </aside>
+
+  <section class="content" id="content">
+    <div class="overview" style="padding-top:80px;text-align:center;color:#8B7E66">
+      载入中…
+    </div>
+  </section>
+
+  <aside class="board" id="board">
+    <div class="board-head">
+      <h2>阶段看板</h2>
+      <button id="toggleBoard" title="收起">›</button>
+    </div>
+    <div class="board-body" id="boardBody"></div>
+  </aside>
+</main>
+
+<script src="markdown-lite.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

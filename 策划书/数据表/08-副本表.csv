@@ -1,0 +1,11 @@
+dungeon_id,name_cn,region,level_req,party_size,duration_min,key_item,reset,first_clear_reward
+DG_DAWN_TidalCave,潮汐洞窟,1,5,3,15,,NONE,铜制长剑
+DG_GRIMMOSS_MossHollow,苔洞,2,7,3,15,KEY_MOSS,DAILY,蛛母丝囊+蓝装
+DG_STONEGORGE_SunkenShaft,废弃矿坑,3,15,3,20,KEY_SHAFT,DAILY,石像鬼核心
+DG_CHALKS_Chapel,沉没教堂,4,22,5,25,KEY_WATERBREATH,DAILY,腐化主教法袍
+DG_CRIMSON_ScorpionTemple,蝎王神殿,5,30,5,30,KEY_SCORPION,DAILY,蝎王毒刺
+DG_FROST_Glacier,冰川裂隙,6,37,5,35,KEY_ICE,DAILY,冰川核心
+DG_SANCTA_Crypt,赎罪者墓窟,7,45,5,40,KEY_CRYPT,WEEKLY,圣血结晶
+DG_NIGHT_CorruptedHeart,腐化之心,8,52,10,60,KEY_VOID,WEEKLY,虚空核心×3
+DG_DRAGON_Ashpit,万人坑,9,56,5,45,KEY_ASH,WEEKLY,远古合金
+DG_THRONE_Shattered,破碎王座,10,60,10,90,KEY_CROWN,WEEKLY,王冠碎片×3

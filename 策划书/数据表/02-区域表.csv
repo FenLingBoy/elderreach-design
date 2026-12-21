@@ -1,0 +1,11 @@
+编号,中文名,英文名,等级下限,等级上限,世界名,主城,主城NPC数,特产,对应T阶,分区色,独占机制,开通批次
+1,晨曦港,Dawnharbor,1,8,world_dawnharbor,晨汐湾 Morrowbay,7,铜矿/亚麻/羊毛/小麦,T1,蓝,新手引导链,第一批
+2,灰苔林地,Grimmoss Wood,7,15,world_grimmoss,苔石镇 Mossstone,6,苔纹橡木/银叶草/蛛丝/野蜂蜜,T2,蓝,采集职业+首个副本,第一批
+3,石喉山隘,Stonegorge Pass,14,22,world_stonegorge,铁砧堡 Anvilhold,6,铁矿/煤矿/花岗岩/硝石,T3,蓝黄,锻造与强化,第一批
+4,白垩沼地,Chalkshire Fen,21,29,world_chalkshire,灰柳渡 Greywillow,6,硫磺/沼泽草/琥珀/腐木,T4,黄,炼金与毒素抗性,第二批
+5,赤沙商道,Crimson Sands,28,36,world_crimson,金砂驿 Goldsand Rest,7,香料/金砂/玻璃砂/赤铜,T5,黄红,跑商劫掠+拍卖行总行,第二批
+6,霜喉荒原,Frostmaw Waste,35,43,world_frostmaw,霜口哨站 Frostgate,6,寒铁/冰晶/霜狼皮/蓝冰,T6,红,极寒值,第三批
+7,圣白城邦,Sancta Alba,42,49,world_sancta,圣白城 Sancta Alba,7,圣银/圣水/白蜡木/圣骨,T7,黄,教廷声望与赎罪,第三批
+8,永夜裂谷,Nightreach Rift,48,55,world_nightreach,裂口营地 Riftcamp,6,虚空水晶/暗铁/次级龙鳞/腐化骨,T8,黑,腐化值+全掉落,第四批
+9,龙脊高地,Dragonspine Reach,54,60,world_dragonspine,龙脊关 Dragoncrest,6,龙心/星陨铁/远古合金/龙骨,T9,红,滑翔+龙袭事件,第四批
+10,王座之心,Throneheart,60,999,world_throneheart,王座前庭 Antecourt,5,王冠碎片/王血/誓约之金,T10,黑,团本+阵营战场+赛季,首赛季
