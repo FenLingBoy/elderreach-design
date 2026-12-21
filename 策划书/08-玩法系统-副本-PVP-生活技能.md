@@ -4,6 +4,41 @@
 > 所有数值以本文为**设计基准**，落库时写入 `数据表/*.csv`（守则 6：数值单一来源，改 CSV + `/reload` 即生效，不重编译）。
 > 目标平台：Paper 1.21.11 / Java 21 / MySQL 8.0 / Redis 7 / 单世界分区（`world_*` 独立目录）。
 
+> **v0.1 口径修订（2026-12-21）**：副本与世界事件的数值以 `数据表/08-副本表.csv` 与 `数据表/08-世界事件表.csv` 为唯一真源。正文里的旧数值（时长/冷却/钥匙名等）若与下表冲突，以下表为准；v0.2 再逐条覆盖正文。
+
+**权威表 · 副本（10 个）**
+
+| dungeon_id | 名称 | 区域 | 等级 | 人数 | 时长 | 钥匙 | 重置 | 首通奖励 |
+|---|---|---|---|---|---|---|---|---|
+| DG_DAWN_TidalCave | 潮汐洞窟 | 1 | 5 | 3 | 15 min |  | NONE | 铜制长剑 |
+| DG_GRIMMOSS_MossHollow | 苔洞 | 2 | 7 | 3 | 15 min | KEY_MOSS | DAILY | 蛛母丝囊+蓝装 |
+| DG_STONEGORGE_SunkenShaft | 废弃矿坑 | 3 | 15 | 3 | 20 min | KEY_SHAFT | DAILY | 石像鬼核心 |
+| DG_CHALKS_Chapel | 沉没教堂 | 4 | 22 | 5 | 25 min | KEY_WATERBREATH | DAILY | 腐化主教法袍 |
+| DG_CRIMSON_ScorpionTemple | 蝎王神殿 | 5 | 30 | 5 | 30 min | KEY_SCORPION | DAILY | 蝎王毒刺 |
+| DG_FROST_Glacier | 冰川裂隙 | 6 | 37 | 5 | 35 min | KEY_ICE | DAILY | 冰川核心 |
+| DG_SANCTA_Crypt | 赎罪者墓窟 | 7 | 45 | 5 | 40 min | KEY_CRYPT | WEEKLY | 圣血结晶 |
+| DG_NIGHT_CorruptedHeart | 腐化之心 | 8 | 52 | 10 | 60 min | KEY_VOID | WEEKLY | 虚空核心×3 |
+| DG_DRAGON_Ashpit | 万人坑 | 9 | 56 | 5 | 45 min | KEY_ASH | WEEKLY | 远古合金 |
+| DG_THRONE_Shattered | 破碎王座 | 10 | 60 | 10 | 90 min | KEY_CROWN | WEEKLY | 王冠碎片×3 |
+
+**权威表 · 世界事件（10 个）**
+
+| event_id | 名称 | 区域 | 触发 | 时长 | 冷却(h) | 人数 | 奖励 | 失败后果 |
+|---|---|---|---|---|---|---|---|---|
+| WE_CaravanAmbush | 商队遇袭 | 赤沙商道 | 每 2 小时整点 | 12 min | 2 | 全体在线 | 银币20-35+MAT-T5-*随机 | 商队覆灭则该时段拍卖税+2% |
+| WE_ForestRiot | 林地暴动 | 灰苔林地 | 每 3 小时 | 15 min | 3 | 全体在线 | 苔纹橡木×10+经验+30% | 苔石镇商店涨价10%持续1小时 |
+| WE_DeadCaravan | 亡者商队 | 赤沙商道 | 夜间 20:00-23:00 概率 | 20 min | 6 | 全体在线 | 古代金币×5-12+MAT-T5-ANCIENTCOIN | 无 |
+| WE_DragonRaid | 龙袭 | 龙脊高地 | 每周三/六 20:00 | 30 min | 48 | 20人 | 龙心+星陨铁+T9装备 | 龙脊关关闭传送2小时 |
+| WE_Siege | 攻城 | 圣白城邦 | 每周日 19:00 | 45 min | 168 | 40人 | 圣银+T7装备+声望 | 教廷声望-50 |
+| WE_MeteorFall | 陨石坠落 | 石喉山隘 | 随机触发 | 10 min | 8 | 全体在线 | 星陨铁×1-2（BOSS级怪守护） | 无 |
+| WE_BloodMoon | 血月 | 全服 | 每月 15 日 21:00 | 60 min | 720 | 全体在线 | 怪物掉率+50%+稀有材料 | 怪物强度+30% |
+| WE_VoidRift | 虚空裂隙开启 | 永夜裂谷 | 每 4 小时 | 25 min | 4 | 全体在线 | 虚空水晶×3-5+腐化骨 | 裂谷腐化速率翻倍 |
+| WE_TidalFlood | 潮汐泛滥 | 晨曦港 | 每 2 小时（在线≥3） | 10 min | 2 | 全体在线 | 铜矿×5+绷带×5+钓鱼+20% | 无 |
+| WE_SandstormNight | 沙暴夜 | 赤沙商道 | 随机（沙暴天气） | 15 min | 6 | 全体在线 | 风之精华+玻璃砂 | 移动速度-30% |
+
+---
+
+
 ---
 
 ## 〇、通用约定
