@@ -25,6 +25,8 @@ function iconFor(doc) {
   if (doc.kind === 'report') return '📋';
   if (doc.kind === 'csv') return doc.file.endsWith('.yml') ? '⚙️' : '📄';
   const id = doc.id || '';
+  if (id.startsWith('00-START')) return '🚩';
+  if (id.startsWith('00-')) return '📌';
   if (id === 'README') return ICONS['README'];
   const m = id.match(/^(\d\d)/);
   if (m && ICONS[m[1]]) return ICONS[m[1]];
@@ -121,7 +123,8 @@ function renderSidebar() {
   ];
 
   function item(d) {
-    const num = d.kind === 'doc' ? String(d.order).padStart(2, '0') : '';
+    const hasNum = d.kind === 'doc' && /^\d/.test(d.file) && d.order < 900;
+    const num = hasNum ? String(d.order).padStart(2, '0') : '';
     const short = d.kind === 'doc' ? d.title.replace(/^\d+\s*·\s*/, '') : d.title;
     const hanzi = d.hanzi ? (d.hanzi > 999 ? (d.hanzi / 1000).toFixed(1) + 'k' : d.hanzi) : '';
     return `<div class="doc-item" data-file="${encodeURIComponent(d.file)}" title="${escapeHtml(d.title)}">
@@ -138,8 +141,15 @@ function renderSidebar() {
     if (!items.length) continue;
     html += `<div class="group-title">${g.title} · ${items.length}</div>` + items.map(item).join('');
   }
-  const readme = docs.find((d) => d.id === 'README');
-  if (readme) html = `<div class="group-title">导读</div>` + item(readme) + html;
+
+  const intro = docs.filter((d) => d.kind === 'doc' && (d.id === 'README' || (d.order === 0 && /^\d/.test(d.file))));
+  intro.sort((a, b) => {
+    const rank = (d) => (d.id.startsWith('00-START') ? 0 : (d.id === 'README' ? 1 : 2));
+    return (rank(a) - rank(b)) || a.file.localeCompare(b.file);
+  });
+  if (intro.length) {
+    html = `<div class="group-title">导读 · 先看这里 · ${intro.length}</div>` + intro.map(item).join('') + html;
+  }
 
   const others = docs.filter((d) => d.kind === 'csv' || d.kind === 'report');
   if (others.length) {
@@ -223,6 +233,20 @@ function renderOverview() {
         <h1>艾尔德里奇</h1>
         <div class="sub">ElderReach · 中世纪大世界 MMORPG</div>
         <div class="line">一张可以从海岸走到龙脊的大陆。开放世界探索 + 区域特产经济 + 分层装备驱动 + 阵营 PVP + 生活模拟。</div>
+        <div class="hero-actions">
+          <button class="hero-btn primary" data-file="00-START-从这里开始.md">🚩 从这里开始</button>
+          <button class="hero-btn" data-file="29-大纲审阅与制作规划.md">📐 施工路线图</button>
+        </div>
+      </div>
+
+      <div class="start-cta" data-file="00-START-从这里开始.md">
+        <div class="cta-ico">🚩</div>
+        <div class="cta-body">
+          <div class="cta-kicker">不知道从哪开始？ · 当前阶段：P1 运行基线</div>
+          <div class="cta-title">现在做：启用 MythicMobs，先让 85 只怪能刷</div>
+          <div class="cta-sub">这一页写清：现在在哪一步 / 下一步具体命令 / 做到什么算完</div>
+        </div>
+        <div class="cta-go">打开施工总图 →</div>
       </div>
 
       <div class="kpi-grid">
@@ -266,7 +290,7 @@ function renderOverview() {
   content.innerHTML = html;
   content.scrollTop = 0;
 
-  content.querySelectorAll('.doc-card').forEach((el) => {
+  content.querySelectorAll('.doc-card, .start-cta, .hero-btn').forEach((el) => {
     el.addEventListener('click', () => openDoc(decodeURIComponent(el.dataset.file)));
   });
 }
